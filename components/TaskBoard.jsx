@@ -148,14 +148,14 @@ const TaskBoard = () => {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-gray-500">Loading tasks...</div>
+      <div className="flex items-center justify-center min-h-screen transition-colors duration-300 bg-[var(--bg-main)] text-[var(--text-muted)]">
+        <div>Loading tasks...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen transition-colors duration-300 bg-[var(--bg-main)]">
       <div className="mb-0">
         <Filter
           searchText={searchText}
@@ -184,8 +184,7 @@ const TaskBoard = () => {
             return (
               <div
                 key={status}
-                className="bg-white rounded-xl p-4 shadow-sm border border-gray-200"
-                style={{ height: 'fit-content' }}
+                className="rounded-xl p-4 shadow-sm transition-colors duration-300 bg-[var(--bg-card)] border border-[var(--border-light)] h-fit"
               >
                 <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>
                   <TaskColumn

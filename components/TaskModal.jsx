@@ -67,14 +67,12 @@ const TaskModal = ({ show, onClose, task }) => {
         setSubmitting(true);
 
         if (task && task.id) {
-          // Edit mode
           await updateMutation.mutateAsync({
             id: values.id,
             updates: values,
           });
           toast.success("Task updated successfully! 🎉");
         } else {
-          // Add mode
           await createMutation.mutateAsync({ ...values, id: Date.now() });
           toast.success("Task created successfully! 🎉");
         }
@@ -155,9 +153,10 @@ const TaskModal = ({ show, onClose, task }) => {
   const isEditMode = task && task.id;
 
   return (
-<div className="fixed inset-0 bg-white/10 backdrop-blur-[2px] flex justify-center items-center z-50">      <div className="bg-white rounded-xl w-[500px] max-w-lg shadow-2xl">
+    <div className="fixed inset-0 bg-white/10 dark:bg-black/50 backdrop-blur-[2px] flex justify-center items-center z-50">
+      <div className="bg-white dark:bg-gray-800 rounded-xl w-[500px] max-w-lg shadow-2xl transition-colors duration-300">
         <div className="flex justify-between items-center p-6">
-          <h2 className="text-xl font-medium text-gray-800">
+          <h2 className="text-xl font-medium text-gray-800 dark:text-white">
             {isEditMode
               ? ` Edit Task in ${getColumnName()}`
               : isFromColumnIcon
@@ -166,7 +165,7 @@ const TaskModal = ({ show, onClose, task }) => {
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
           >
             <FaTimes size={20} />
           </button>
@@ -175,7 +174,7 @@ const TaskModal = ({ show, onClose, task }) => {
         <form onSubmit={formik.handleSubmit}>
           <div className="px-6 pb-6">
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Task Title <span className="text-red-500">*</span>
               </label>
               <input
@@ -185,10 +184,10 @@ const TaskModal = ({ show, onClose, task }) => {
                 value={formik.values.title}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${
                   formik.touched.title && formik.errors.title
                     ? 'border-red-500'
-                    : 'border-gray-300'
+                    : 'border-gray-300 dark:border-gray-600'
                 }`}
                 autoFocus
               />
@@ -198,14 +197,14 @@ const TaskModal = ({ show, onClose, task }) => {
             </div>
 
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Tags
               </label>
               <div className="flex gap-3">
                 <select
                   value={formik.values.tags?.[0] || "Normal"}
                   onChange={(e) => handleTagChange(0, e.target.value)}
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                 >
                   <option>Normal</option>
                   <option>High</option>
@@ -215,7 +214,7 @@ const TaskModal = ({ show, onClose, task }) => {
                 <select
                   value={formik.values.tags?.[1] || "Website"}
                   onChange={(e) => handleTagChange(1, e.target.value)}
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                 >
                   <option>Website</option>
                   <option>Mobile App</option>
@@ -225,7 +224,7 @@ const TaskModal = ({ show, onClose, task }) => {
             </div>
 
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Dates
               </label>
               <div className="flex gap-3">
@@ -237,10 +236,10 @@ const TaskModal = ({ show, onClose, task }) => {
                     value={formik.values.startDate}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                    className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${
                       formik.touched.startDate && formik.errors.startDate
                         ? 'border-red-500'
-                        : 'border-gray-300'
+                        : 'border-gray-300 dark:border-gray-600'
                     }`}
                   />
                   {formik.touched.startDate && formik.errors.startDate && (
@@ -255,10 +254,10 @@ const TaskModal = ({ show, onClose, task }) => {
                     value={formik.values.dueDate}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                    className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${
                       formik.touched.dueDate && formik.errors.dueDate
                         ? 'border-red-500'
-                        : 'border-gray-300'
+                        : 'border-gray-300 dark:border-gray-600'
                     }`}
                   />
                   {formik.touched.dueDate && formik.errors.dueDate && (
@@ -269,7 +268,7 @@ const TaskModal = ({ show, onClose, task }) => {
             </div>
 
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Progress
               </label>
               <div className="flex gap-3">
@@ -283,10 +282,10 @@ const TaskModal = ({ show, onClose, task }) => {
                     onBlur={formik.handleBlur}
                     min="0"
                     max="100"
-                    className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                    className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${
                       formik.touched.progress && formik.errors.progress
                         ? 'border-red-500'
-                        : 'border-gray-300'
+                        : 'border-gray-300 dark:border-gray-600'
                     }`}
                   />
                   {formik.touched.progress && formik.errors.progress && (
@@ -297,7 +296,7 @@ const TaskModal = ({ show, onClose, task }) => {
                   name="progressColor"
                   value={formik.values.progressColor}
                   onChange={formik.handleChange}
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                 >
                   <option value="blue">Blue</option>
                   <option value="orange">Orange</option>
@@ -309,14 +308,14 @@ const TaskModal = ({ show, onClose, task }) => {
 
             {!isFromColumnIcon && !isEditMode && (
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Select Column
                 </label>
                 <select
                   name="status"
                   value={formik.values.status}
                   onChange={formik.handleChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                 >
                   <option value="todo"> To Do</option>
                   <option value="inprogress"> In Progress</option>
@@ -327,11 +326,11 @@ const TaskModal = ({ show, onClose, task }) => {
             )}
           </div>
 
-          <div className="flex justify-end gap-3 p-6 bg-gray-50 rounded-b-xl">
+          <div className="flex justify-end gap-3 p-6 bg-gray-50 dark:bg-gray-900 rounded-b-xl">
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+              className="px-6 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
               disabled={formik.isSubmitting}
             >
               Cancel

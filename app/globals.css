@@ -1,1 +1,63 @@
 @import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-main: #f9fafb; 
+  --bg-sidebar: #ffffff; 
+  --bg-navbar: #ffffff; 
+  --bg-card: #ffffff; 
+  --bg-card-hover: #f3f4f6; 
+  --bg-input: #f9fafb; 
+  
+  --text-primary: #000000; 
+  --text-secondary: #6b7280; 
+  --text-muted: #9ca3af; 
+  
+  --border-light: #e5e7eb; 
+  --border-medium: #d1d5db; 
+  
+  --accent: #2563eb; 
+  --accent-hover: #1d4ed8; 
+  --accent-light: #eff6ff; 
+  --accent-text: #ffffff; 
+}
+
+.dark {
+  --bg-main: #111827; 
+  --bg-sidebar: #1f2937; 
+  --bg-navbar: #1f2937; 
+  --bg-card: #1f2937; 
+  --bg-card-hover: #374151; 
+  --bg-input: #374151; 
+  
+  --text-primary: #ffffff; 
+  --text-secondary: #9ca3af; 
+  --text-muted: #6b7280; 
+  
+  --border-light: #374151; 
+  --border-medium: #4b5563; 
+  
+  --accent: #3b82f6; 
+  --accent-hover: #2563eb; 
+  --accent-light: #1e3a5f; 
+  --accent-text: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-300;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+  }
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}

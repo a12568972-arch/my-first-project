@@ -7,7 +7,6 @@ const Navbar = () => {
   const [searchValue, setSearchValue] = useState("");
   const [isMobile, setIsMobile] = useState(false);
 
-  // Check screen size
   useEffect(() => {
     const checkScreenSize = () => {
       setIsMobile(window.innerWidth < 640);
@@ -24,8 +23,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="flex justify-between items-center bg-white px-4 py-0 border-b border-gray-200">
-      {/* Left - Search Bar */}
+    <div className="flex justify-between items-center px-4 py-0 border-b transition-colors duration-300 bg-[var(--bg-navbar)] border-[var(--border-light)]">
       <SearchBar 
         value={searchValue}
         onDebouncedChange={handleSearchChange}
@@ -33,43 +31,36 @@ const Navbar = () => {
         className={isMobile ? "w-40" : "w-80"}
       />
 
-      {/* Right Icons Section */}
       <div className="flex items-center gap-2 sm:gap-4 mr-2 sm:mr-4">
-        {/* Bell Icon */}
-        <button className="flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors relative p-1">
+        <button className="flex items-center justify-center transition-colors relative p-1 text-[var(--text-muted)] hover:text-[var(--text-secondary)]">
           <FaBell size={isMobile ? 14 : 16} />
         </button>
 
-        {/* Question Mark Icon - Hide on mobile */}
         {!isMobile && (
-          <button className="flex items-center justify-center transition-colors bg-white border border-gray-400 rounded-full w-4 h-4 hover:bg-gray-50">
-            <span className="text-gray-400 text-xs font-semibold">?</span>
+          <button className="flex items-center justify-center transition-colors border rounded-full w-4 h-4 bg-[var(--bg-card)] border-[var(--border-medium)] hover:bg-[var(--bg-card-hover)]">
+            <span className="text-xs font-semibold text-[var(--text-muted)]">?</span>
           </button>
         )}
 
-        {/* Settings Icon - Hide on mobile */}
         {!isMobile && (
-          <button className="flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
+          <button className="flex items-center justify-center transition-colors text-[var(--text-muted)] hover:text-[var(--text-secondary)]">
             <FaCog size={16} />
           </button>
         )}
 
-        {/* Vertical Divider - Hide on mobile */}
-        {!isMobile && <div className="h-8 w-px bg-gray-200"></div>}
+        {!isMobile && <div className="h-8 w-px bg-[var(--border-light)]"></div>}
 
-        {/* User Profile */}
         <div className="flex items-center gap-2 sm:gap-3">
           <img
             src="https://randomuser.me/api/portraits/men/32.jpg"
             alt="user"
-            className="w-7 h-7 sm:w-9 sm:h-9 rounded-full border-2 border-gray-100"
+            className="w-7 h-7 sm:w-9 sm:h-9 rounded-full border-2 border-[var(--border-light)]"
           />
           
-          {/* User Info - Hide on mobile */}
           {!isMobile && (
             <div className="flex flex-col">
-              <span className="text-sm font-semibold text-gray-800">Mark Anderson</span>
-              <span className="text-xs text-gray-400">Super Admin</span>
+              <span className="text-sm font-semibold text-[var(--text-primary)]">Mark Anderson</span>
+              <span className="text-xs text-[var(--text-muted)]">Super Admin</span>
             </div>
           )}
         </div>
@@ -79,4 +70,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

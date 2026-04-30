@@ -15,8 +15,9 @@ import {
 } from "react-icons/fa";
 import { BsChevronDoubleLeft } from "react-icons/bs";
 import { FaBullhorn } from "react-icons/fa";
+import { HiSun, HiMoon } from "react-icons/hi";
 
-// F Image (Blue icon with white F)
+// F Image
 const FIconImage = () => (
   <div className="w-7 h-7 bg-blue-600 rounded-md flex items-center justify-center">
     <span className="text-white font-bold text-sm">F</span>
@@ -28,8 +29,34 @@ const Sidebar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState("Tasks");
   const [isMobile, setIsMobile] = useState(false);
+  
+  // DARK MODE STATE
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
-  // Check screen size on mount and resize
+  // Check localStorage on mount
+  useEffect(() => {
+    const savedMode = localStorage.getItem('darkMode');
+    if (savedMode === 'true') {
+      setIsDarkMode(true);
+      document.documentElement.classList.add('dark');
+    }
+  }, []);
+
+  // Toggle Dark Mode
+  const toggleDarkMode = () => {
+    const newMode = !isDarkMode;
+    setIsDarkMode(newMode);
+    
+    if (newMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('darkMode', 'true');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('darkMode', 'false');
+    }
+  };
+
+  // Check screen size
   useEffect(() => {
     const checkScreenSize = () => {
       setIsMobile(window.innerWidth < 768);
@@ -63,31 +90,32 @@ const Sidebar = () => {
     { name: "Setup", icon: <FaCog /> },
   ];
 
-  const MenuItem = ({ item }) => (
-    <li
-      onClick={() => {
-        setActive(item.name);
-        if (isMobile) setMobileOpen(false);
-      }}
-      className={`flex items-center gap-3 px-4 py-2.5 rounded-lg cursor-pointer transition-all
-      ${
-        active === item.name
-          ? item.name === "Tasks" 
-            ? "bg-white border border-blue-200 text-blue-500 shadow-sm shadow-blue-100"
-            : "bg-white border border-blue-200 text-blue-500"
-          : "text-gray-400 hover:bg-gray-50 hover:text-gray-600"
-      }`}
-    >
-      <span className={`text-[18px] ${item.name === "Tasks" && active === item.name ? "text-blue-500" : "text-gray-400"}`}>
-        {item.icon}
-      </span>
-      {open && (
-        <span className="text-[14px] font-medium tracking-wide">
-          {item.name}
+  const MenuItem = ({ item }) => {
+    const isActive = active === item.name;
+    
+    return (
+      <li
+        onClick={() => {
+          setActive(item.name);
+          if (isMobile) setMobileOpen(false);
+        }}
+        className={`flex items-center gap-3 px-4 py-2.5 rounded-lg cursor-pointer transition-all ${
+          isActive
+            ? 'bg-[var(--accent-light)] border border-[var(--accent)] text-[var(--accent)]'
+            : 'text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-secondary)] border border-transparent'
+        }`}
+      >
+        <span className="text-[18px]">
+          {item.icon}
         </span>
-      )}
-    </li>
-  );
+        {open && (
+          <span className="text-[14px] font-medium tracking-wide">
+            {item.name}
+          </span>
+        )}
+      </li>
+    );
+  };
 
   const handleOverlayClick = () => {
     setMobileOpen(false);
@@ -95,49 +123,49 @@ const Sidebar = () => {
 
   return (
     <>
-      {/* Mobile Menu Button - Sirf icon with animation */}
+      {/* Mobile Menu Button */}
       {isMobile && (
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="fixed top-4 left-4 z-50 bg-blue-600 text-white p-3 rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-300 hover:scale-105 active:scale-95"
+          className="fixed top-4 left-4 z-50 p-3 rounded-lg shadow-lg transition-all duration-300 hover:scale-105 active:scale-95 bg-[var(--accent)] text-[var(--accent-text)]"
           aria-label="Toggle menu"
         >
           <FaBars size={20} className={`transition-transform duration-300 ${mobileOpen ? "rotate-90" : ""}`} />
         </button>
       )}
 
-      {/* Overlay for mobile with fade animation - using Tailwind classes */}
+      {/* Overlay */}
       {isMobile && mobileOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity duration-300 opacity-0 animate-[fadeIn_0.3s_ease-in-out_forwards]"
+          className="fixed inset-0 z-40 transition-opacity duration-300 bg-black/50 animate-[fadeIn_0.3s_ease-in-out_forwards]"
           onClick={handleOverlayClick} 
         />
       )}
 
-      {/* Sidebar with slide animation */}
-      <div
-        className={`bg-white border-r border-gray-200 min-h-screen p-5 transition-all duration-300 relative
-        ${open ? "w-60" : "w-20"}
-        ${isMobile ? 'fixed z-50 top-0 left-0 h-full shadow-2xl' : 'relative'}
-        ${isMobile && !mobileOpen ? '-translate-x-full' : 'translate-x-0'}
-        ${isMobile && mobileOpen ? 'animate-[slideIn_0.3s_ease-in-out]' : ''}`}
-      >
+      {/* Sidebar */}
+      <div className={`min-h-screen p-5 transition-all duration-300 relative flex flex-col bg-[var(--bg-sidebar)] border-r border-[var(--border-light)] ${
+        open ? "w-60" : "w-20"
+      } ${
+        isMobile ? 'fixed z-50 top-0 left-0 h-full shadow-2xl' : 'relative'
+      } ${
+        isMobile && !mobileOpen ? '-translate-x-full' : 'translate-x-0'
+      } ${isMobile && mobileOpen ? 'animate-[slideIn_0.3s_ease-in-out]' : ''}`}>
+        
         {/* Header */}
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <FIconImage />
             {open && (
-              <h1 className="text-[17px] font-semibold text-gray-800 tracking-wide">
+              <h1 className="text-[17px] font-semibold tracking-wide text-[var(--text-primary)]">
                 Fixoria CRM
               </h1>
             )}
           </div>
 
-          {/* Toggle Button - Desktop */}
           {!isMobile && (
             <button
               onClick={() => setOpen(!open)}
-              className="text-gray-400 hover:text-gray-900 transition-colors p-1 rounded-md hover:bg-gray-100"  
+              className="p-1 rounded-md transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)]"
               aria-label="Toggle sidebar"
             >
               <BsChevronDoubleLeft 
@@ -147,11 +175,10 @@ const Sidebar = () => {
             </button>
           )}
 
-          {/* Mobile Close Button - Only when sidebar is open */}
           {isMobile && mobileOpen && (
             <button
               onClick={() => setMobileOpen(false)}
-              className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-md hover:bg-gray-100"
+              className="p-1 rounded-md transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)]"
               aria-label="Close sidebar"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -162,34 +189,91 @@ const Sidebar = () => {
         </div>
 
         {/* Border */}
-        <div className="border-b border-gray-100 mt-4 mb-7 -mx-5 w-[calc(100%+40px)]"></div>
+        <div className="mt-4 mb-7 -mx-5 w-[calc(100%+40px)] border-b border-[var(--border-light)]" />
 
-        {/* MAIN MENU */}
-        {open && (
-          <p className="text-[13px] font-bold text-gray-600 uppercase tracking-[1px] mb-3">
-            MAIN MENU
-          </p>
-        )}
-        <ul className="space-y-1 mb-6">
-          {mainMenu.map((item, i) => (
-            <MenuItem key={i} item={item} />
-          ))}
-        </ul>
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto">
+          {open && (
+            <p className="text-[13px] font-bold uppercase tracking-[1px] mb-3 text-[var(--text-secondary)]">
+              MAIN MENU
+            </p>
+          )}
+          <ul className="space-y-1 mb-6">
+            {mainMenu.map((item, i) => (
+              <MenuItem key={i} item={item} />
+            ))}
+          </ul>
 
-        {/* INSIGHTS MENU */}
-        {open && (
-          <p className="text-[13px] font-bold text-gray-600 uppercase tracking-[1px] mb-3">
-            INSIGHTS MENU
-          </p>
-        )}
-        <ul className="space-y-1">
-          {insightsMenu.map((item, i) => (
-            <MenuItem key={i} item={item} />
-          ))}
-        </ul>
+          {open && (
+            <p className="text-[13px] font-bold uppercase tracking-[1px] mb-3 text-[var(--text-secondary)]">
+              INSIGHTS MENU
+            </p>
+          )}
+          <ul className="space-y-1">
+            {insightsMenu.map((item, i) => (
+              <MenuItem key={i} item={item} />
+            ))}
+          </ul>
+        </div>
+
+        {/* FOOTER WITH DARK MODE TOGGLE */}
+        <div className="mt-auto pt-4 -mx-5 px-5 border-t border-[var(--border-light)]">
+          {open ? (
+            <div className="flex items-center justify-between px-4 py-2.5 rounded-lg transition-all cursor-pointer hover:bg-[var(--bg-card-hover)]">
+              <div className="flex items-center gap-3">
+                {isDarkMode ? (
+                  <HiSun className="text-xl text-yellow-400 dark:text-yellow-300" />
+                ) : (
+                  <HiMoon className="text-xl text-[var(--text-secondary)]" />
+                )}
+                <span className="text-[14px] font-medium tracking-wide text-[var(--text-secondary)]">
+                  {isDarkMode ? "Light Mode" : "Dark Mode"}
+                </span>
+              </div>
+              
+              <button
+                onClick={toggleDarkMode}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-300 focus:outline-none ${
+                  isDarkMode ? 'bg-[var(--accent)]' : 'bg-[var(--border-medium)]'
+                }`}
+                aria-label="Toggle dark mode"
+              >
+                <span
+                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-300 shadow-md ${
+                    isDarkMode ? 'translate-x-6' : 'translate-x-1'
+                  }`}
+                />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={toggleDarkMode}
+              className="flex items-center justify-center w-full py-2.5 rounded-lg transition-all hover:bg-[var(--bg-card-hover)]"
+              aria-label="Toggle dark mode"
+            >
+              {isDarkMode ? (
+                <HiSun className="text-xl text-yellow-400 dark:text-yellow-300" />
+              ) : (
+                <HiMoon className="text-xl text-[var(--text-secondary)]" />
+              )}
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* CSS Animations */}
+      <style jsx>{`
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes slideIn {
+          from { transform: translateX(-100%); }
+          to { transform: translateX(0); }
+        }
+      `}</style>
     </>
   );
 };
 
-export default Sidebar; 
+export default Sidebar;
